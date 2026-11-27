@@ -16,7 +16,7 @@ const HELP = [
   'Use - to read from stdin.',
   '',
   '  --keep <pointer>     Preserve a scalar and group rows by its value. Repeatable.',
-  '  --samples <n>       Keep up to n witnesses per shape at each array. Default: 1.',
+  '  --samples <n>       Keep up to n items of each shape in an array. Default: 1.',
   '  --preserve-values   Copy scalar values from chosen rows without scrubbing.',
   '  --report            Write JSON statistics to stderr.',
   '  --output, -o <path> Write the fixture to a new file. Default: stdout.',
@@ -38,7 +38,11 @@ async function readInput(file: string): Promise<JsonValue> {
     }
   } catch (error) {
     if (error instanceof FixtureError) throw error;
-    throw new FixtureError('Could not read the input file or stream.');
+    if (file === '-') throw new FixtureError('Could not read standard input.');
+    if (error && typeof error === 'object' && 'code' in error && error.code === 'ENOENT') {
+      throw new FixtureError(`Input file not found: ${JSON.stringify(file)}. Check the filename or pass an absolute path.`);
+    }
+    throw new FixtureError(`Could not read input file: ${JSON.stringify(file)}.`);
   }
 
   try {

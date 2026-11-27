@@ -27,6 +27,19 @@ test('invalid JSON does not echo the captured payload', () => {
   doesNotMatch(result.stderr, /private-example-value/);
 });
 
+test('reports the requested filename when the input is missing', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'fixture-press-test-'));
+  try {
+    const result = cli([join(dir, 'missing.json')]);
+    equal(result.status, 1);
+    equal(result.stdout, '');
+    match(result.stderr, /Input file not found: .*missing\.json/);
+    match(result.stderr, /Check the filename or pass an absolute path/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
 test('rejects invalid UTF-8', () => {
   const result = cli(['-'], Buffer.from([0x22, 0xa0, 0x22]));
   equal(result.status, 1);
