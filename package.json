@@ -1,0 +1,48 @@
+{
+  "name": "@desyadelina/fixture-press",
+  "version": "0.1.0",
+  "description": "Turn oversized JSON payloads into compact test fixtures while retaining shape variants.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "bin": {
+    "fixture-press": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist/"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test",
+    "demo": "node examples/orders.mjs | node src/cli.ts - --keep /orders/*/status --report",
+    "prepack": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/desyadelina/fixture-press.git"
+  },
+  "keywords": [
+    "testing",
+    "fixtures",
+    "json",
+    "api",
+    "mock-data"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.31",
+    "typescript": "5.9.3"
+  }
+}
