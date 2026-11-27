@@ -1,7 +1,7 @@
 {
   "name": "@desyadelina/fixture-press",
   "version": "0.1.0",
-  "description": "Turn oversized JSON payloads into compact test fixtures while retaining shape variants.",
+  "description": "Turn large JSON responses into small test fixtures while keeping distinct cases.",
   "license": "MIT",
   "type": "module",
   "engines": {

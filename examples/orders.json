@@ -1,0 +1,23 @@
+{
+  "orders": [
+    {
+      "id": "order-101",
+      "status": "paid"
+    },
+    {
+      "id": "order-102",
+      "status": "paid"
+    },
+    {
+      "id": "order-103",
+      "status": "refunded"
+    },
+    {
+      "id": "order-104",
+      "status": "failed",
+      "error": {
+        "code": "payment_declined"
+      }
+    }
+  ]
+}

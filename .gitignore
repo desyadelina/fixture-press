@@ -2,3 +2,7 @@ node_modules/
 dist/
 *.tgz
 *.tsbuildinfo
+
+/capture.json
+/capture.example.json
+/orders.fixture.json
